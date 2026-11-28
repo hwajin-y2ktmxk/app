@@ -85,6 +85,12 @@
     // 15초 안에 아무 화면도 안 뜨면 브라우저로 여는 길을 보여줌
     setTimeout(() => { if (!loaded) document.getElementById('fallback').style.display = 'block'; }, 15000);
   }
+  // ▼ 컴퓨터 크롬은 [설치]를 누르면 보던 안내 화면을 그대로 앱 창으로 옮김(다시 읽지 않음) → 앱 창이 되는 순간 시작 화면으로
+  if (!isInstalled) {
+    const mq = window.matchMedia('(display-mode: standalone)');
+    const toApp = e => { if (e.matches) location.replace('./?app=1'); };
+    if (mq.addEventListener) mq.addEventListener('change', toApp); else if (mq.addListener) mq.addListener(toApp);
+  }
 
   if ('serviceWorker' in navigator) {
     try { navigator.serviceWorker.register('sw.js'); } catch (e) {}
