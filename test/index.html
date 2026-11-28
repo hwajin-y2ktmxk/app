@@ -27,6 +27,14 @@
 <a class="btn" style="background:#20a779" href="intent:01000000000#Intent;scheme=tel;action=android.intent.action.DIAL;package=com.skt.prod.dialer;end">③ 새 방식 B</a>
 <div class="d">에이닷 전화를 콕 집어 여는 방식입니다.</div>
 
+<h1 style="margin-top:28px">앱과 같은 조건 (안쪽 창)</h1>
+<p>실제 앱 화면은 구글이 만든 '안쪽 창' 안에서 돌아갑니다. 아래 세 버튼은 그 조건을 흉내 낸 것입니다.</p>
+<iframe id="inner" title="안쪽 창" style="width:100%;height:330px;border:0" sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads allow-top-navigation-by-user-activation"
+  srcdoc="<!doctype html><meta charset='utf-8'><base target='_top'><style>body{margin:0;font-family:sans-serif}button,a.b{display:block;width:100%;box-sizing:border-box;padding:18px 14px;margin:0 0 6px;border:0;border-radius:12px;color:#fff;font-size:17px;font-weight:700;text-align:center;text-decoration:none}.d{font-size:13px;color:#5b6577;margin:0 0 20px}</style>
+<button style='background:#c0392b' onclick=&quot;location.href='tel:01000000000'&quot;>④ 지금 앱과 똑같이</button><div class='d'>앱의 전화 버튼이 실제로 쓰는 방식입니다.</div>
+<a class='b' style='background:#8e44ad' href='tel:01000000000' target='_top'>⑤ 바깥 창으로 보내기</a><div class='d'>안쪽 창이 아니라 바깥 창에서 열게 합니다.</div>
+<button style='background:#20a779' onclick=&quot;location.href='intent:01000000000#Intent;scheme=tel;action=android.intent.action.DIAL;package=com.skt.prod.dialer;end'&quot;>⑥ 안쪽 창에서 에이닷 콕 집기</button><div class='d'>③과 같은 방식을 안쪽 창에서 씁니다.</div>"></iframe>
+
 <script>
   // 앞선 시험에서 등록된 빈 서비스워커 정리 (이 시험 폴더 것만)
   if ('serviceWorker' in navigator) {
