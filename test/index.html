@@ -4,49 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>화진 시험</title>
-<link rel="preconnect" href="https://script.google.com">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" href="../icon-192.png">
-<link rel="apple-touch-icon" href="../icon-192.png">
+<title>전화 버튼 시험</title>
 <style>
-  /* 시험용 페이지: 앱 화면을 이 창 안에 띄움(크롬으로 설치했을 때 위쪽 주소 띠가 없어지는지 확인용).
-     실제 설치 페이지(../index.html)는 건드리지 않음 */
-  html, body { margin:0; height:100%; background:#ffffff; color:#1d2433; font-family:-apple-system, "Noto Sans KR", sans-serif; }
-  .splashBox { display:flex; height:100%; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
-  .splashBox .ci { width:72%; max-width:300px; height:auto; }
-  .splashBox .tag { margin-top:18px; font-size:14px; color:#8f98aa; }
-  #appFrame { position:fixed; inset:0; width:100%; height:100%; border:0; display:none; background:#fff; }
-  #fallback { position:fixed; left:16px; right:16px; bottom:16px; display:none; background:#ffffff; color:#1d2433; border-radius:12px;
-              padding:12px 14px; box-shadow:0 4px 16px rgba(0,0,0,.25); font-size:13px; line-height:1.6; }
-  #fallback a { color:#0b4ea2; font-weight:700; }
+  /* 시험용 페이지: 삼성 인터넷에서 전화 버튼이 어느 전화 앱으로 가는지 확인. 실제 앱·설치 페이지와 무관 */
+  body { margin:0; padding:24px 16px 40px; background:#f4f6fa; color:#1d2433; font-family:-apple-system, "Noto Sans KR", sans-serif; }
+  h1 { font-size:20px; margin:0 0 6px; }
+  p { font-size:14px; line-height:1.6; color:#5b6577; margin:6px 0 18px; }
+  a.btn { display:block; padding:18px 14px; margin:0 0 6px; border-radius:12px; color:#fff; font-size:17px; font-weight:700; text-align:center; text-decoration:none; }
+  .d { font-size:13px; color:#5b6577; margin:0 0 20px; }
 </style>
 </head>
 <body>
-<div class="splashBox" id="splash">
-  <img class="ci" src="../ci.png" alt="화진주택관리">
-  <div class="tag">시험용 화면</div>
-</div>
-<iframe id="appFrame" title="화진관리" allow="clipboard-read; clipboard-write; web-share"></iframe>
-<div id="fallback">앱 화면이 나오지 않으면 구글 로그인이 이 창 안에서 안 되는 상태일 수 있습니다.
-  <a id="fallbackLink" href="#" target="_blank" rel="noopener">브라우저에서 열기</a></div>
+<h1>전화 버튼 시험</h1>
+<p>아래 버튼을 하나씩 눌러 어느 전화 앱이 열리는지 봐 주세요.<br>전화는 걸리지 않고 번호만 입력된 화면이 열립니다. (번호는 가짜입니다)</p>
+
+<a class="btn" style="background:#6c757d" href="tel:01000000000">① 지금 방식</a>
+<div class="d">지금 앱이 쓰는 방식입니다.</div>
+
+<a class="btn" style="background:#0b4ea2" href="intent:01000000000#Intent;scheme=tel;action=android.intent.action.DIAL;end">② 새 방식 A</a>
+<div class="d">휴대폰에 "전화 화면을 열어 달라"고 직접 부탁하는 방식입니다.</div>
+
+<a class="btn" style="background:#20a779" href="intent:01000000000#Intent;scheme=tel;action=android.intent.action.DIAL;package=com.skt.prod.dialer;end">③ 새 방식 B</a>
+<div class="d">에이닷 전화를 콕 집어 여는 방식입니다.</div>
+
 <script>
-  // 앱 주소 (실제 설치 페이지와 같은 주소)
-  const APP_URL = 'https://script.google.com/macros/s/AKfycbwO7kbMQ7Oiuu9aI4IdS5vLMGOZfdB2DxZpUCJTnYE/dev';
-  document.getElementById('fallbackLink').href = APP_URL;
-  const frame = document.getElementById('appFrame');
-  let loaded = false;
-  frame.addEventListener('load', () => {
-    loaded = true;
-    frame.style.display = 'block';
-    document.getElementById('splash').style.display = 'none';
-  });
-  frame.src = APP_URL;
-  // 15초 안에 아무 화면도 안 뜨면 브라우저로 여는 길을 보여줌
-  setTimeout(() => { if (!loaded) document.getElementById('fallback').style.display = 'block'; }, 15000);
+  // 앞선 시험에서 등록된 빈 서비스워커 정리 (이 시험 폴더 것만)
   if ('serviceWorker' in navigator) {
-    try { navigator.serviceWorker.register('sw.js'); } catch (e) {}
+    try { navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { if (/\/app\/test\/$/.test(r.scope)) r.unregister(); }); }); } catch (e) {}
   }
 </script>
 </body>
